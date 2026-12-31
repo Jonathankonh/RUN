@@ -285,5 +285,7 @@ try{const d=JSON.parse(await f.text());if(!d||typeof d.done!='object'||!Array.is
 d.runs=d.runs.filter(r=>r&&/^\d{4}-\d\d-\d\d$/.test(r.d)&&r.min>0&&['run','yoga','dehn'].includes(r.t||'run')&&(r.km===undefined||r.km>=0));d.runs.forEach(r=>{r.km=+r.km||0});
 S=merge(S,d);adopt();saveLocal();week=current();sel=firstOpen();render();toast('Sicherung geladen')}catch(e){toast('Das ist keine RUN-Sicherung')}};
 navigator.storage?.persist?.();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator){const had=navigator.serviceWorker.controller;
+if(had)navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})}))}
 </script></body></html>
