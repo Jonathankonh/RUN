@@ -1,5 +1,5 @@
 // Sofort aus dem Speicher laden, im Hintergrund aktualisieren
-const C='run-1';
+const C='run-2';
 const F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','outfit-latin-200-normal.woff2','outfit-latin-300-normal.woff2','outfit-latin-400-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
