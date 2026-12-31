@@ -287,5 +287,5 @@ S=merge(S,d);adopt();saveLocal();week=current();sel=firstOpen();render();toast('
 navigator.storage?.persist?.();
 if('serviceWorker' in navigator){const had=navigator.serviceWorker.controller;
 if(had)navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
-navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})}))}
+navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
 </script></body></html>
